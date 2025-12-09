@@ -1,0 +1,98 @@
+[
+  {
+    "ContainingType": "ClientServices.Controllers.DocxEncryptEditController",
+    "Method": "DocxEncryptEdit",
+    "RelativePath": "DocxEncryptEdit",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ClientServices.Models.FileBase64Request",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientServices.Controllers.DocxEncryptToPdfController",
+    "Method": "DocxEncryptToPdf",
+    "RelativePath": "DocxEncryptToPdf",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ClientServices.Models.FileBase64Request",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientServices.Controllers.FindPositionsPdfController",
+    "Method": "FindPositionsPdf",
+    "RelativePath": "FindPositionsPdf",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ClientServices.Models.PdfSignRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientServices.Controllers.OnlyOfficeController",
+    "Method": "CallbackWithoutError",
+    "RelativePath": "OnlyOffice/CallbackWithoutError",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "ClientServices.Models.OnlyOfficeCallbackModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientServices.Controllers.OnlyOfficeController",
+    "Method": "SaveFile",
+    "RelativePath": "OnlyOffice/SaveFile",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "ClientServices.Models.SaveFileRequestModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientServices.Controllers.FileController",
+    "Method": "SaveFileToCache",
+    "RelativePath": "SaveFileToCache",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ClientServices.Controllers.SaveFileToCache",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

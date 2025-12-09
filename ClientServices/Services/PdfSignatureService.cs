@@ -1,5 +1,6 @@
 ﻿using Aspose.Words;
 using Aspose.Words.Settings;
+using Aspose.Cells;
 using ClientServices.Models;
 using Newtonsoft.Json;
 using Org.BouncyCastle.Asn1.Ocsp;
@@ -37,9 +38,15 @@ namespace ClientServices.Services
 
             try
             {
-                var lic = new License();
-                using var ms = new MemoryStream(Encoding.UTF8.GetBytes(Constants.licenseAsposeWord));
-                lic.SetLicense(ms);
+                // Set license cho Aspose.Words
+                var licWord = new Aspose.Words.License();
+                using var msWord = new MemoryStream(Encoding.UTF8.GetBytes(Constants.licenseAsposeWord));
+                licWord.SetLicense(msWord);
+
+                // Set license cho Aspose.Cells (sử dụng cùng license với Words)
+                var licCells = new Aspose.Cells.License();
+                using var msCells = new MemoryStream(Encoding.UTF8.GetBytes(Constants.licenseAsposeWord));
+                licCells.SetLicense(msCells);
             }
             catch (Exception ex)
             {
@@ -174,10 +181,27 @@ namespace ClientServices.Services
                         doc.Cleanup();
                         doc.AcceptAllRevisions();
                         doc.CompatibilityOptions.OptimizeFor(MsWordVersion.Word2019);
-                        doc.Save(output, SaveFormat.Pdf);
+                        doc.Save(output, Aspose.Words.SaveFormat.Pdf);
                         byteFile = output.ToArray();
                     }
-
+                    if (ext.Contains("xls"))
+                    {
+                        using var input = new MemoryStream(dataFile);
+                        using var output = new MemoryStream();
+                        var workbook = new Aspose.Cells.Workbook(input);
+                        
+                        // Cấu hình chuyển đổi sang PDF
+                        var pdfSaveOptions = new Aspose.Cells.PdfSaveOptions
+                        {
+                            AllColumnsInOnePagePerSheet = false,
+                            OnePagePerSheet = false,
+                            PrintingPageType = Aspose.Cells.PrintingPageType.Default
+                        };
+                        
+                        workbook.Save(output, pdfSaveOptions);
+                        byteFile = output.ToArray();
+                    }
+    
                     MemoryStream ms = new MemoryStream(byteFile);
 
                     if (ms == null)

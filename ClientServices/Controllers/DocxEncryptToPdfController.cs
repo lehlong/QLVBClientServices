@@ -321,10 +321,10 @@ namespace ClientServices.Controllers
                     output = bytes;
                 }
 
-                // Cho số thêm (convert lần 2 nếu cần)
-                if (!(!isOnlyOffice && (isDoc || isExcel) && !isPdf) && request.IsChoSo == true && !isPdf)
-                {
+                if(isOnlyOffice && !isPdf && isDoc && request.IsChoSo == true){
                     output = ConvertWordToPdf(output);
+                } else if(isOnlyOffice && !isPdf && isExcel && request.IsChoSo == true){
+                    output = ConvertExcelToPdf(output);
                 }
             }
             catch (Exception ex)
